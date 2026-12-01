@@ -25,6 +25,9 @@ def criar_conta(usuarios,senhas,desenvolvedores):
             if nome_existente == True:
                 print("Nome de usuário já existente. Por favor, escolha outro nome.")
                 continue
+            if nome == "":
+                print("O nome não pode ser vazio. Por favor, escolha um nome válido.")
+                continue
             if len(nome) > 16:
                 print("Nome de usuário muito longo. Por favor, escolha um nome com no máximo 16 caracteres.")
                 continue
