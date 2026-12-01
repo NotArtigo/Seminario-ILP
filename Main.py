@@ -1,4 +1,8 @@
+import sqlite3 as sqlite
 from Acesso import criar_conta
+
+conn = sqlite.connect('rpg.bd')
+conn.row_factory = sqlite.Row
 
 usuarios = {"nomes": ["Cremilson", "Rogério"], 
             "senhas": ["66312", "Tech3321"], 

@@ -1,4 +1,4 @@
-def criar_conta(usuarios,senhas,desenvolvedores):
+def criar_conta(con, usuarios):
     
     print("=== CRIAR CONTA ===")
     while(True):
@@ -28,6 +28,9 @@ def criar_conta(usuarios,senhas,desenvolvedores):
             if len(nome) > 16:
                 print("Nome de usuário muito longo. Por favor, escolha um nome com no máximo 16 caracteres.")
                 continue
+            if nome == "":
+                print("Por favor, coloque um nome.")
+                continue
             break
 
         while(True):
@@ -43,10 +46,7 @@ def criar_conta(usuarios,senhas,desenvolvedores):
                 continue
             break
 
-
-        usuarios.append(nome)
-        senhas.append(senha)
-        desenvolvedores.append(desenvolvedor)
+        con.execute("INSERT INTO contas(nome, senha, desenvolvedor) VALUES(?, ?, ?)", (nome, senha, desenvolvedor))
         break
 
 def login(nome, senha):
