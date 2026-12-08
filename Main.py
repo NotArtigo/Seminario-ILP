@@ -1,15 +1,16 @@
 import sqlite3 as sqlite
-from Acesso import criar_conta
+from contas import criar_conta, login
 
-conn = sqlite.connect('rpg.bd')
+conn = sqlite.connect('MIA.bd')
 conn.row_factory = sqlite.Row
+cursor = conn.cursor()
 
-usuarios = {"nomes": ["Cremilson", "Rogério"], 
-            "senhas": ["66312", "Tech3321"], 
-            "desenvolvedor": [True, False]}
 opt = input("O que voce deseja fazer?\n(1) Criar conta\n(2) Login\n(0) Sair\nDigite a opção desejada: ")
 if opt == "1":
-    criar_conta(usuarios["nomes"], usuarios["senhas"], usuarios["desenvolvedor"])
+    criar_conta()
+
 elif opt == "2":
-    pass
-print(usuarios)
+    print(login())
+
+elif opt == "0":
+    print("Saindo...")
