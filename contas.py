@@ -1,6 +1,10 @@
-def criar_conta(con, usuarios):
+import sqlite3 as sqlite
+def criar_conta():
     
     print("=== CRIAR CONTA ===")
+    con = sqlite.connect("MIA.bd")
+    cursor = con.cursor()
+
     while(True):
         dev = input("Você é um desenvolvedor? (s/n): ")
         if dev.lower() == "s":
@@ -18,21 +22,17 @@ def criar_conta(con, usuarios):
             continue
         while(True):
             nome = input("Qual nome você deseja dar a sua conta? ")
-            nome_existente = False
-            for i in usuarios:
-                if i == nome:
-                    nome_existente = True
-            if nome_existente == True:
-                print("Nome de usuário já existente. Por favor, escolha outro nome.")
-                continue
+            
             if nome == "":
                 print("O nome não pode ser vazio. Por favor, escolha um nome válido.")
                 continue
             if len(nome) > 16:
                 print("Nome de usuário muito longo. Por favor, escolha um nome com no máximo 16 caracteres.")
                 continue
-            if nome == "":
-                print("Por favor, coloque um nome.")
+
+            cursor.execute("SELECT id FROM contas WHERE LOWER(nome) = ?", (nome.lower(),))
+            if cursor.fetchone() is not None:
+                print("Nome de usuário já existente. Por favor, escolha outro nome.")
                 continue
             break
 
@@ -50,7 +50,26 @@ def criar_conta(con, usuarios):
             break
 
         con.execute("INSERT INTO contas(nome, senha, desenvolvedor) VALUES(?, ?, ?)", (nome, senha, desenvolvedor))
+        con.commit()
         break
 
-def login(nome, senha):
-    pass
+def login():
+    con = sqlite.connect("MIA.bd")
+    cursor = con.cursor()
+    while(True):
+
+        nome = input("Insira o seu nome de usuário: ")
+        senha = input("Insira sua senha: ")
+
+        cursor.execute("SELECT senha, id FROM contas WHERE nome = ?", (nome,))
+        senhatable = cursor.fetchone()
+
+        if senhatable is not None and senha == senhatable[0]:
+            print("teste")
+            break
+        else:
+            print("Não há um usuário com este nome ou a senha está incorreta")
+            continue
+    usuario_id = senhatable[1]
+    con.close()
+    return usuario_id
