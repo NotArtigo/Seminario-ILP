@@ -1,0 +1,15 @@
+import sqlite3
+
+con = sqlite3.connect("MIA.bd")
+cursor = con.cursor()
+
+cursor.execute("CREATE TABLE IF NOT EXISTS carrinho (conta_id INTEGER, jogo_id INTEGER)")
+con.commit()
+
+
+def tabelacarrinho(usuario_id):
+    cursor.execute(
+        "SELECT id, nome, preco FROM jogos WHERE id IN (SELECT jogo_id FROM carrinho WHERE conta_id = ?)",
+        (usuario_id,),
+    )
+    return cursor.fetchall()

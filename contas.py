@@ -79,7 +79,8 @@ def login():
         senhatable = cursor.fetchone()
 
         if senhatable is not None and senha == senhatable[0]:
-            print("Você entrou com sucesso!")
+            clear()
+            print(f"Você entrou com sucesso, seja bem vindo {nome}!")
             break
         else:
             print("Não há um usuário com este nome ou a senha está incorreta, tente novamente.")
