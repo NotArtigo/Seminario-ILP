@@ -65,6 +65,7 @@ def criar_conta():
         print("Conta criada com sucesso!")
         con.execute("INSERT INTO contas(nome, senha, desenvolvedor) VALUES(?, ?, ?)", (nome, senha, desenvolvedor))
         con.commit()
+        con.close()
         break
 
 def login():
